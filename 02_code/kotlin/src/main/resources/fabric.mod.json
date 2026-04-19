@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "columbina_client",
+	"version": "${version}",
+	"name": "Columbina_client",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/columbina_client/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "com.columbina.Columbina_client",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "com.columbina.client.Columbina_clientClient",
+				"adapter": "kotlin"
+			}
+		],
+		"fabric-datagen": [
+			{
+				"value": "com.columbina.client.Columbina_clientDataGenerator",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"columbina_client.mixins.json",
+		{
+			"config": "columbina_client.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
